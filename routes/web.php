@@ -12,6 +12,7 @@ Route::middleware('guest')->group(function () {
 
 // Logged-in users (admin and staff)
 Route::middleware('auth')->group(function () {
+    Route::get('/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::redirect('/', '/pos');
 
@@ -32,5 +33,11 @@ Route::middleware('auth')->group(function () {
     Route::middleware(AdminOnly::class)->group(function () {
         Route::resource('products', ProductController::class)->except(['index', 'show']);
         Route::resource('categories', CategoryController::class)->only(['index', 'store', 'update', 'destroy']);
-    });
+        Route::get('/settings', [\App\Http\Controllers\SettingsController::class, 'index'])->name('settings.index');
+        Route::put('/settings', [\App\Http\Controllers\SettingsController::class, 'update'])->name('settings.update');
+        Route::delete('/settings', [\App\Http\Controllers\SettingsController::class, 'reset'])->name('settings.reset');
+        Route::get('/reports/export', [\App\Http\Controllers\ReportController::class, 'export'])->name('reports.export');
+        Route::resource('users', \App\Http\Controllers\UserController::class)->only(['index', 'store', 'update', 'destroy']);
+
+        });
 });

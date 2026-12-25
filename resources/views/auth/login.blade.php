@@ -1,15 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Log in')
 @section('content')
-<form method="POST" action="{{ route('login') }}" class="card mx-auto mt-10 max-w-sm space-y-4">
-    @csrf
-    <h1>Log in</h1>
-    <div><label for="email">Email</label><input class="input" type="email" id="email" name="email" value="{{ old('email') }}" required autofocus></div>
-    <div><label for="password">Password</label><input class="input" type="password" id="password" name="password" required></div>
-    <button class="btn w-full">Log in</button>
-</form>@extends('layouts.app')
-@section('title', 'Log in')
-@section('content')
 @php
     // [title, description, SVG path] for each feature card
     $features = [
@@ -68,6 +59,4 @@
         </form>
     </section>
 </div>
-@endsection
-
 @endsection
